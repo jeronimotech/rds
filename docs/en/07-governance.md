@@ -1,0 +1,55 @@
+---
+title: Governance
+slug: governance
+---
+
+# Governance
+
+## Stewardship
+
+RDS is stewarded by **Jerónimo** and published at [rds.dataschema.co](https://rds.dataschema.co), part of [dataschema.co](https://dataschema.co), a home for open standards for cities. The goal is for RDS to be governed by its adopters: cities, agencies and civic tech projects.
+
+## Adopters
+
+| Adopter | Role | Status |
+|---|---|---|
+| [Multando](https://multando.com) | Client — citizen reporting of traffic violations | Implementer · founding adopter |
+| Salvajes en la Vía — Secretaría Distrital de Movilidad de Bogotá | Road-safety reporting programme of Bogotá's mobility authority, built on Multando | Implementer · founding adopter |
+
+## Sponsors
+
+| Sponsor | |
+|---|---|
+| Jerónimo | Founding sponsor and maintainer |
+
+Organisations that want to support RDS can apply at [rds.dataschema.co/sponsor](https://rds.dataschema.co/sponsor). Jerónimo reviews every application; sponsorship does not buy decisions in the change process.
+
+Cities, agencies and apps that implement RDS are listed here at their request.
+
+## Versioning
+
+RDS follows [Semantic Versioning](https://semver.org) on `MAJOR.MINOR`; objects carry `rds_version` as `MAJOR.MINOR`.
+
+- **0.x — draft.** Breaking changes are possible between minor versions; each is announced with a migration note.
+- **1.0** will be released once at least two receivers and two clients have implemented the Core and Intake levels in production.
+- After 1.0, **minor** versions only add optional fields, categories and endpoints; **major** versions may break compatibility, and the previous major is supported for at least 24 months.
+- The taxonomy is versioned with the spec. Codes are never reused.
+
+Receivers SHOULD support every version that is still within its support window; the [validator](https://api.dataschema.co/docs) supports every published version.
+
+## Change process
+
+1. **Issue.** Anyone opens an issue describing the problem (not just the solution), with real use cases.
+2. **Proposal.** A pull request against the spec, schemas, examples and both language versions.
+3. **Review.** At least two weeks of public review; adopters are notified.
+4. **Decision.** Maintainers merge by rough consensus. Disagreements are recorded in the pull request.
+5. **Release.** Changes are grouped into versions with release notes.
+
+## Licence
+
+- Specification text and taxonomy: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- JSON Schemas, OpenAPI files, examples and tooling: [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+## Related standards
+
+RDS is designed to sit next to other open mobility standards, not to overlap them: a report can reference a [CDS](https://cds.dataschema.co) curb zone or a [GTFS](https://gtfs.dataschema.co) stop through `location.place_ref`, and RDS borrows conventions (JSON Schema, OpenAPI, GeoJSON, `RDS-Version` headers) from [MDS](https://mds.dataschema.co) and CDS.

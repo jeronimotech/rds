@@ -1,0 +1,277 @@
+openapi: 3.1.0
+info:
+  title: Report Data Specification (RDS) API
+  version: "0.1"
+  summary: Intake, webhooks and public feed for citizen reports to cities.
+  description: |
+    Normative contract for RDS 0.1 receivers. See https://rds.dataschema.co for the full specification.
+    Object schemas are defined in the JSON Schema files referenced below.
+  license:
+    name: Apache License 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+  contact:
+    name: dataschema.co
+    url: https://rds.dataschema.co
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+servers:
+  - url: https://reports.example.gov/rds
+    description: Example receiver base URL
+security:
+  - oauth2: []
+tags:
+  - name: Intake
+  - name: Public feed
+paths:
+  /jurisdiction:
+    get:
+      tags: [Intake]
+      summary: Jurisdiction metadata
+      security: []
+      responses:
+        "200":
+          description: Jurisdiction
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JurisdictionEnvelope" }
+  /categories:
+    get:
+      tags: [Intake]
+      summary: Categories accepted by this receiver
+      security: []
+      responses:
+        "200":
+          description: Categories
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CategoriesEnvelope" }
+  /reports:
+    post:
+      tags: [Intake]
+      summary: Submit a report (idempotent by id)
+      parameters: [{ $ref: "#/components/parameters/RdsVersion" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "https://rds.dataschema.co/schemas/0.1/report.json" }
+      responses:
+        "201": { $ref: "#/components/responses/Report" }
+        "200": { $ref: "#/components/responses/Report" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "406": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+    get:
+      tags: [Intake]
+      summary: Reports submitted by the calling client
+      parameters:
+        - { $ref: "#/components/parameters/Since" }
+        - { $ref: "#/components/parameters/Until" }
+        - { $ref: "#/components/parameters/Status" }
+        - { $ref: "#/components/parameters/Category" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: Page of reports
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageEnvelope"
+                  - properties:
+                      data: { type: array, items: { $ref: "https://rds.dataschema.co/schemas/0.1/report.json" } }
+  /reports/{id}:
+    get:
+      tags: [Intake]
+      summary: Get a report
+      parameters: [{ $ref: "#/components/parameters/ReportId" }]
+      responses:
+        "200": { $ref: "#/components/responses/Report" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /reports/{id}/evidence:
+    post:
+      tags: [Intake]
+      summary: Add evidence to a report
+      parameters: [{ $ref: "#/components/parameters/ReportId" }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [metadata, file]
+              properties:
+                metadata: { $ref: "https://rds.dataschema.co/schemas/0.1/report.json#/$defs/evidence" }
+                file: { type: string, contentMediaType: application/octet-stream }
+          application/json:
+            schema: { $ref: "https://rds.dataschema.co/schemas/0.1/report.json#/$defs/evidence" }
+      responses:
+        "201": { description: Evidence stored }
+        "422": { $ref: "#/components/responses/Problem" }
+  /reports/{id}/events:
+    get:
+      tags: [Intake]
+      summary: Status events of a report, ordered by sequence
+      parameters: [{ $ref: "#/components/parameters/ReportId" }]
+      responses:
+        "200":
+          description: Events
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rds_version: { type: string }
+                  data: { type: array, items: { $ref: "https://rds.dataschema.co/schemas/0.1/status-event.json" } }
+    post:
+      tags: [Intake]
+      summary: Client-originated event (0.1 allows only `withdrawn`)
+      parameters: [{ $ref: "#/components/parameters/ReportId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "https://rds.dataschema.co/schemas/0.1/status-event.json" }
+      responses:
+        "201": { description: Event recorded }
+        "422": { $ref: "#/components/responses/Problem" }
+  /feed/reports:
+    get:
+      tags: [Public feed]
+      summary: Public reports (privacy-scrubbed)
+      security: []
+      parameters:
+        - { $ref: "#/components/parameters/Since" }
+        - { $ref: "#/components/parameters/Until" }
+        - { name: updated_since, in: query, schema: { type: string, format: date-time } }
+        - { $ref: "#/components/parameters/Status" }
+        - { $ref: "#/components/parameters/Category" }
+        - { name: bbox, in: query, description: "minLon,minLat,maxLon,maxLat", schema: { type: string } }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: Page of public reports
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageEnvelope"
+                  - properties:
+                      license: { type: string, format: uri }
+                      data: { type: array, items: { $ref: "https://rds.dataschema.co/schemas/0.1/public-report.json" } }
+  /feed/reports.geojson:
+    get:
+      tags: [Public feed]
+      summary: Public reports as a GeoJSON FeatureCollection
+      security: []
+      responses:
+        "200":
+          description: FeatureCollection
+          content:
+            application/geo+json:
+              schema: { type: object, required: [type, features], properties: { type: { const: FeatureCollection }, features: { type: array } } }
+  /feed/stats:
+    get:
+      tags: [Public feed]
+      summary: Aggregated counts by category, status, outcome and period
+      security: []
+      responses:
+        "200": { description: Aggregates }
+webhooks:
+  statusEvent:
+    post:
+      summary: Status event delivered to the report's callback_url
+      parameters:
+        - { name: RDS-Version, in: header, required: true, schema: { type: string } }
+        - { name: RDS-Event-Id, in: header, required: true, schema: { type: string, format: uuid } }
+        - { name: RDS-Timestamp, in: header, required: true, schema: { type: integer } }
+        - { name: RDS-Signature, in: header, required: true, description: "v1=<hex HMAC-SHA256 of '{timestamp}.{raw body}'>", schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "https://rds.dataschema.co/schemas/0.1/status-event.json" }
+      responses:
+        "2XX": { description: Accepted }
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://reports.example.gov/oauth/token
+          scopes: {}
+  parameters:
+    RdsVersion: { name: RDS-Version, in: header, required: false, schema: { type: string, example: "0.1" } }
+    ReportId: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Since: { name: since, in: query, schema: { type: string, format: date-time } }
+    Until: { name: until, in: query, schema: { type: string, format: date-time } }
+    Status: { name: status, in: query, schema: { $ref: "https://rds.dataschema.co/schemas/0.1/status-event.json#/$defs/status" } }
+    Category: { name: category, in: query, description: Prefix match on category code, schema: { type: string } }
+    Cursor: { name: cursor, in: query, schema: { type: string } }
+  responses:
+    Report:
+      description: Report
+      headers:
+        RDS-Version: { schema: { type: string } }
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              rds_version: { type: string }
+              data: { $ref: "https://rds.dataschema.co/schemas/0.1/report.json" }
+    Problem:
+      description: RFC 9457 problem details
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              type: { type: string, format: uri }
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string }
+              reason_code: { type: string }
+              errors:
+                type: array
+                items: { type: object, properties: { path: { type: string }, message: { type: string } } }
+  schemas:
+    PageEnvelope:
+      type: object
+      required: [rds_version, data]
+      properties:
+        rds_version: { type: string }
+        data: { type: array }
+        links: { type: object, properties: { next: { type: string, format: uri } } }
+        last_updated: { type: string, format: date-time }
+    JurisdictionEnvelope:
+      type: object
+      properties:
+        rds_version: { type: string }
+        data:
+          type: object
+          required: [jurisdiction_id, name, rds_versions]
+          properties:
+            jurisdiction_id: { type: string }
+            name: { type: string }
+            boundary: { type: object, description: GeoJSON Polygon or MultiPolygon }
+            rds_versions: { type: array, items: { type: string } }
+            contact: { type: object }
+            terms_url: { type: string, format: uri }
+            retention: { type: string, description: Retention policy for restricted and sensitive data }
+    CategoriesEnvelope:
+      type: object
+      properties:
+        rds_version: { type: string }
+        data:
+          type: array
+          items:
+            type: object
+            required: [code]
+            properties:
+              code: { type: string }
+              local_code: { type: string }
+              name: { type: object, additionalProperties: { type: string } }
+              legal_references: { type: array, items: { $ref: "https://rds.dataschema.co/schemas/0.1/report.json#/$defs/legal_reference" } }
+              required_fields: { type: array, items: { type: string }, description: JSON Pointers into the Report }

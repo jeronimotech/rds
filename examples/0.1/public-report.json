@@ -1,0 +1,15 @@
+{
+  "rds_version": "0.1",
+  "id": "3f6c1a2e-8b7d-4c1e-9a55-2d0f6e1b7c90",
+  "jurisdiction_id": "co.bogota",
+  "category": { "code": "traffic.parking.bike_lane" },
+  "occurred_at": "2026-12-07T08:00:00-05:00",
+  "reported_at": "2026-12-07T08:13:05-05:00",
+  "location": { "geometry": { "type": "Point", "coordinates": [-74.0612, 4.6489] }, "precision_m": 10, "address": { "street": "Carrera 7", "locality": "Chapinero" } },
+  "vehicle_class": "car",
+  "status": "resolved",
+  "status_updated_at": "2026-12-07T10:41:12-05:00",
+  "outcome_type": "citation_issued",
+  "public_media": ["https://media.multando.com/p/9b2a6f0c.jpg"],
+  "source_client_id": "multando"
+}

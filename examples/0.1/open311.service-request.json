@@ -1,0 +1,10 @@
+{
+  "service_code": "BIKE_LANE_PARKING",
+  "lat": 4.6489,
+  "long": -74.0612,
+  "address_string": "Carrera 7 # 60-15, Bogotá",
+  "description": "Camioneta parqueada sobre la ciclorruta de la Carrera 7.",
+  "media_url": "https://media.multando.com/p/9b2a6f0c.jpg",
+  "device_id": "u_7f3a9c",
+  "account_id": null
+}
