@@ -1,6 +1,6 @@
 # RDS — Report Data Specification
 
-**Version 0.1 — Draft** · [rds.dataschema.co](https://rds.dataschema.co) · [Español](docs/es/01-overview.md)
+**Version 0.2 — Draft** · [rds.dataschema.co](https://rds.dataschema.co) · [Español](docs/es/01-overview.md)
 
 RDS is an open data standard for **reports that people make about their city** — a car parked on a bike lane, a broken traffic light, a pothole — and for what happens to them afterwards. It defines the report, how it travels from the apps where people report to the authorities that act, how its status changes, and how it is published as open data without exposing anyone.
 
@@ -15,10 +15,11 @@ The first domain covered in depth is traffic; the model is designed for any city
 | Path | Content |
 |---|---|
 | [`docs/en/`](docs/en/) · [`docs/es/`](docs/es/) | The specification, in English and Spanish |
-| [`schemas/0.1/`](schemas/0.1/) | JSON Schema 2020-12: `report`, `status-event`, `public-report`, `common` |
-| [`openapi/0.1/rds.yaml`](openapi/0.1/rds.yaml) | OpenAPI 3.1: Intake API, webhooks, Public Feed API |
-| [`taxonomy/0.1/categories.json`](taxonomy/0.1/categories.json) | Shared category taxonomy (EN/ES names) |
-| [`examples/0.1/`](examples/0.1/) | Example payloads and the Open311 service-code mapping template |
+| [`schemas/0.2/`](schemas/0.2/) | JSON Schema 2020-12: `report`, `status-event`, `public-report`, `common` |
+| [`openapi/0.2/rds.yaml`](openapi/0.2/rds.yaml) | OpenAPI 3.1: Intake API, webhooks, Public Feed API |
+| [`taxonomy/0.2/categories.json`](taxonomy/0.2/categories.json) | Shared category taxonomy (EN/ES names) |
+| [`examples/0.2/`](examples/0.2/) | Example payloads and the Open311 service-code mapping template |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version and how to migrate. `0.1/` folders stay published. |
 
 ## Specification
 
@@ -34,8 +35,8 @@ The first domain covered in depth is traffic; the model is designed for any city
 ## Validate
 
 ```bash
-curl -X POST https://api.dataschema.co/v1/validate/rds/0.1/report \
-  -H 'content-type: application/json' -d @examples/0.1/report.traffic.json
+curl -X POST https://api.dataschema.co/v1/validate/rds/0.2/report \
+  -H 'content-type: application/json' -d @examples/0.2/report.traffic.json
 ```
 
 Or use [validator.dataschema.co](https://validator.dataschema.co/en?standard=rds).

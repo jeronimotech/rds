@@ -5,7 +5,7 @@ slug: overview
 
 # Report Data Specification (RDS)
 
-**Version 0.1 — Draft.** Stewarded by **Jerónimo** at [dataschema.co](https://dataschema.co).
+**Version 0.2 — Draft.** Stewarded by **Jerónimo** at [dataschema.co](https://dataschema.co).
 
 RDS is an open data standard for **reports that people make about their city**: a car parked on a bike lane, a broken traffic light, a pothole, a bus that did not stop. It defines how a report is described, how it moves between the apps where people report and the authorities that act, how its status changes over time, and how it can be published as open data without exposing anyone.
 
@@ -44,11 +44,11 @@ Reporter → Client ──(Intake API)──▶ Receiver ──(Webhooks)──�
 
 | Part | Content | Normative artifacts |
 |---|---|---|
-| [Data model](data-model) | Report, Status Event, Public Report, common types | `schemas/0.1/*.json` |
-| [Taxonomy](taxonomy) | Shared category codes and how to extend them | `taxonomy/0.1/categories.json` |
-| [API](api) | Intake API, Webhooks, Public Feed API | `openapi/0.1/rds.yaml` |
+| [Data model](data-model) | Report, Status Event, Public Report, common types | `schemas/0.2/*.json` |
+| [Taxonomy](taxonomy) | Shared category codes and how to extend them | `taxonomy/0.2/categories.json` |
+| [API](api) | Intake API, Webhooks, Public Feed API | `openapi/0.2/rds.yaml` |
 | [Privacy](privacy) | Privacy classes, what may be published, retention | — |
-| [Migrating from Open311](migrate-from-open311) | Field mapping, converters, step-by-step plan | `examples/0.1/open311.*` |
+| [Migrating from Open311](migrate-from-open311) | Field mapping, converters, step-by-step plan | `examples/0.2/open311.*` |
 | [Interoperability with CDS](cds-interoperability) | Curb zones, violations and citations (CDS 1.1) | — |
 | [Governance](governance) | Versioning, change process, adopters, licence | — |
 
@@ -65,4 +65,4 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 
 ## Validate your data
 
-Every object in this specification can be validated online or through the API at [api.dataschema.co](https://api.dataschema.co/docs) — select standard `rds` and version `0.1`.
+Every object in this specification can be validated online or through the API at [api.dataschema.co](https://api.dataschema.co/docs) — select standard `rds` and the version (`0.2`, or `0.1` for older objects). See the [changelog](https://github.com/jeronimotech/rds/blob/main/CHANGELOG.md).

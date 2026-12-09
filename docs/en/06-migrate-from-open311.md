@@ -16,8 +16,8 @@ Open311 GeoReport v2 is documented at [wiki.open311.org/GeoReport_v2](https://wi
 | Validate your current Open311 payloads | `POST https://api.dataschema.co/v1/validate/open311/georeport-v2` |
 | Convert an Open311 service request → RDS Report | `POST https://api.dataschema.co/v1/convert/open311-to-rds` |
 | Convert an RDS Report → Open311 service request | `POST https://api.dataschema.co/v1/convert/rds-to-open311` |
-| Service-code mapping template | [`open311.service-code-map.csv`](/examples/0.1/open311.service-code-map.csv) |
-| Example payloads | [`examples/0.1/`](/examples/0.1/report.traffic.json) |
+| Service-code mapping template | [`open311.service-code-map.csv`](/examples/0.2/open311.service-code-map.csv) |
+| Example payloads | [`examples/0.2/`](/examples/0.2/report.traffic.json) |
 
 Interactive docs: [api.dataschema.co/docs](https://api.dataschema.co/docs).
 
@@ -64,7 +64,7 @@ Each Open311 `service` (`service_code`, `service_name`, `description`, `group`, 
 ## Step-by-step plan
 
 1. **Inventory.** Export your Open311 service list and run your current payloads through the validator. Fix what fails: most clients rely on fields that are optional in Open311.
-2. **Map your service codes.** Fill [`open311.service-code-map.csv`](/examples/0.1/open311.service-code-map.csv). Use the most specific RDS code; use `x-<city>.<code>` for anything truly local, and propose it upstream if other cities need it.
+2. **Map your service codes.** Fill [`open311.service-code-map.csv`](/examples/0.2/open311.service-code-map.csv). Use the most specific RDS code; use `x-<city>.<code>` for anything truly local, and propose it upstream if other cities need it.
 3. **Add legal references.** For traffic categories, add your local infraction codes. This is what lets reports become enforcement.
 4. **Run in parallel (bridge mode).** Keep the Open311 endpoint. Add the RDS Intake API next to it, backed by the same CRM, using the converters. New clients (Multando, Salvajes en la Vía, your own app) use RDS; old ones keep working.
 5. **Emit Status Events.** Start recording every state change of your CRM as an RDS Status Event, and deliver webhooks. This alone fixes the biggest Open311 complaint: "I never know what happened to my report".

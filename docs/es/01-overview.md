@@ -5,7 +5,7 @@ slug: overview
 
 # Especificación de Datos de Reportes (RDS)
 
-**Versión 0.1 — Borrador.** Mantenida por **Jerónimo** en [dataschema.co](https://dataschema.co).
+**Versión 0.2 — Borrador.** Mantenida por **Jerónimo** en [dataschema.co](https://dataschema.co).
 
 RDS es un estándar de datos abierto para los **reportes que las personas hacen sobre su ciudad**: un carro parqueado sobre una ciclorruta, un semáforo dañado, un hueco, un bus que no paró. Define cómo se describe un reporte, cómo circula entre las aplicaciones donde las personas reportan y las autoridades que actúan, cómo cambia su estado con el tiempo y cómo puede publicarse como dato abierto sin exponer a nadie.
 
@@ -44,11 +44,11 @@ Reporter → Client ──(Intake API)──▶ Receiver ──(Webhooks)──�
 
 | Parte | Contenido | Artefactos normativos |
 |---|---|---|
-| [Modelo de datos](data-model) | Reporte, Evento de estado, Reporte público, tipos comunes | `schemas/0.1/*.json` |
-| [Taxonomía](taxonomy) | Códigos de categoría compartidos y cómo extenderlos | `taxonomy/0.1/categories.json` |
-| [API](api) | API de recepción, Webhooks, API de feed público | `openapi/0.1/rds.yaml` |
+| [Modelo de datos](data-model) | Reporte, Evento de estado, Reporte público, tipos comunes | `schemas/0.2/*.json` |
+| [Taxonomía](taxonomy) | Códigos de categoría compartidos y cómo extenderlos | `taxonomy/0.2/categories.json` |
+| [API](api) | API de recepción, Webhooks, API de feed público | `openapi/0.2/rds.yaml` |
 | [Privacidad](privacy) | Clases de privacidad, qué se puede publicar, retención | — |
-| [Migración desde Open311](migrate-from-open311) | Correspondencia de campos, conversores, plan paso a paso | `examples/0.1/open311.*` |
+| [Migración desde Open311](migrate-from-open311) | Correspondencia de campos, conversores, plan paso a paso | `examples/0.2/open311.*` |
 | [Interoperabilidad con CDS](cds-interoperability) | Zonas de bordillo, infracciones y comparendos (CDS 1.1) | — |
 | [Gobernanza](governance) | Versionamiento, proceso de cambios, adoptantes, licencia | — |
 
@@ -65,4 +65,4 @@ Las palabras clave DEBE (MUST), NO DEBE (MUST NOT), DEBERÍA (SHOULD), NO DEBER�
 
 ## Validar los datos
 
-Todo objeto de esta especificación puede validarse en línea o mediante la API en [api.dataschema.co](https://api.dataschema.co/docs): se selecciona el estándar `rds` y la versión `0.1`.
+Todo objeto de esta especificación puede validarse en línea o mediante la API en [api.dataschema.co](https://api.dataschema.co/docs): se selecciona el estándar `rds` y la versión (`0.2`, o `0.1` para objetos anteriores). Ver [cambios](https://github.com/jeronimotech/rds/blob/main/CHANGELOG.md).
