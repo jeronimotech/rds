@@ -11,10 +11,12 @@ RDS is stewarded by **Jerónimo** and published at [rds.dataschema.co](https://r
 
 ## Adopters
 
-| Adopter | Role | Status |
-|---|---|---|
-| [Multando](https://multando.com) | Client — citizen reporting of traffic violations | Implementer · founding adopter |
-| Salvajes en la Vía — Secretaría Distrital de Movilidad de Bogotá | Road-safety reporting programme of Bogotá's mobility authority, built on Multando | Implementer · founding adopter |
+| Adopter | Role | Conformance | Status |
+|---|---|---|---|
+| Salvajes en la Vía — Secretaría Distrital de Movilidad de Bogotá | Receiver for `co.bogota`, operated by the SDM; today also its own client (citizens report and the authority reviews in the same system) | Core, Feed: self-declared, verification pending. Intake, Webhooks, CDS profile: pending | Implementing · founding adopter |
+| [Multando](https://multando.com) | Open-source citizen-reporting project from which Salvajes en la Vía was built; a client of any RDS receiver | Client side of Intake: pending until Bogotá opens Intake | Implementing · founding adopter |
+
+Conformance is **self-declared** until Jerónimo has run the verification suite against the adopter's public endpoints; it then reads **verified**, with the date and the RDS version.
 
 ## Sponsors
 

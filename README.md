@@ -7,7 +7,7 @@ RDS is an open data standard for **reports that people make about their city** �
 The first domain covered in depth is traffic; the model is designed for any city topic.
 
 - **Maintained by:** Jerónimo
-- **Implemented by:** [Multando](https://multando.com) · Salvajes en la Vía (Secretaría Distrital de Movilidad de Bogotá)
+- **Implementing:** Salvajes en la Vía (receiver for Bogotá, Secretaría Distrital de Movilidad) · [Multando](https://multando.com) (open-source client). Conformance is self-declared until verified; see [Governance](docs/en/07-governance.md).
 - **Sponsors:** Jerónimo — [become a sponsor](https://rds.dataschema.co/en/sponsor)
 
 ## Contents

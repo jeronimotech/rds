@@ -11,10 +11,12 @@ RDS es mantenida por **Jerónimo** y se publica en [rds.dataschema.co](https://r
 
 ## Adoptantes
 
-| Adoptante | Rol | Estado |
-|---|---|---|
-| [Multando](https://multando.com) | Cliente — reporte ciudadano de infracciones de tránsito | Implementador · adoptante fundador |
-| Salvajes en la Vía — Secretaría Distrital de Movilidad de Bogotá | Programa de reporte de seguridad vial de la autoridad de movilidad de Bogotá, construido sobre Multando | Implementador · adoptante fundador |
+| Adoptante | Rol | Conformidad | Estado |
+|---|---|---|---|
+| Salvajes en la Vía — Secretaría Distrital de Movilidad de Bogotá | Receptor de `co.bogota`, operado por la SDM; hoy también su propio cliente (el ciudadano reporta y la autoridad revisa en el mismo sistema) | Core, Feed: autodeclarados, verificación pendiente. Intake, Webhooks, perfil CDS: pendientes | En implementación · adoptante fundador |
+| [Multando](https://multando.com) | Proyecto de código abierto de reporte ciudadano del que salió Salvajes en la Vía; cliente de cualquier receptor RDS | Lado cliente de Intake: pendiente hasta que Bogotá abra Intake | En implementación · adoptante fundador |
+
+La conformidad es **autodeclarada** hasta que Jerónimo corre la batería de verificación contra los endpoints públicos del adoptante; desde entonces figura como **verificada**, con la fecha y la versión de RDS.
 
 ## Patrocinadores
 
