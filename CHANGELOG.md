@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.2 — draft (proposal, in public review)
+## 0.2 — draft (2026-12-09)
 
-Proposed by Salvajes en la Vía / Secretaría Distrital de Movilidad de Bogotá from their implementation of Core and Feed (2026-12-07). Every change is additive or relaxes a constraint: a valid 0.1 object stays valid once `rds_version` is set to `"0.2"`.
+Proposed by Salvajes en la Vía / Secretaría Distrital de Movilidad de Bogotá from their implementation of Core and Feed (2026-12-07). Released by the maintainer without the usual two-week review because every change is additive and came from the only production implementation; objections are still welcome as issues and can be addressed in 0.3 (provisional codes may change before 1.0). Every change is additive or relaxes a constraint: a valid 0.1 object stays valid once `rds_version` is set to `"0.2"`.
 
 ### Taxonomy
 
