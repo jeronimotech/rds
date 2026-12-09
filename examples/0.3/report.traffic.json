@@ -1,0 +1,54 @@
+{
+  "rds_version": "0.3",
+  "id": "3f6c1a2e-8b7d-4c1e-9a55-2d0f6e1b7c90",
+  "external_ids": [{ "system": "multando", "id": "MLT-2026-118842" }],
+  "jurisdiction_id": "co.bogota",
+  "category": {
+    "code": "traffic.parking.bike_lane",
+    "taxonomy_version": "0.3",
+    "legal_references": [
+      {
+        "jurisdiction_id": "co",
+        "code": "C02",
+        "source": "Ley 769 de 2002, art. 131",
+        "description": "Estacionar un vehículo en sitios prohibidos"
+      }
+    ]
+  },
+  "description": "Camioneta parqueada sobre la ciclorruta de la Carrera 7, obliga a los ciclistas a salir al carril mixto.",
+  "language": "es-CO",
+  "occurred_at": "2026-12-07T08:12:40-05:00",
+  "reported_at": "2026-12-07T08:13:05-05:00",
+  "location": {
+    "geometry": { "type": "Point", "coordinates": [-74.0612, 4.6489] },
+    "accuracy_m": 6,
+    "source": "gps",
+    "address": { "formatted": "Carrera 7 # 60-15, Bogotá", "locality": "Chapinero", "country": "CO" }
+  },
+  "subjects": [
+    {
+      "type": "vehicle",
+      "vehicle": { "plate": "ABC123", "plate_country": "CO", "plate_confidence": 0.97, "vehicle_class": "car", "service_type": "private", "color": "gris" },
+      "privacy": "sensitive"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "9b2a6f0c-1d3e-4f5a-8b7c-6d5e4f3a2b1c",
+      "media_type": "image/jpeg",
+      "url": "https://media.multando.com/e/9b2a6f0c?sig=EXAMPLE",
+      "public_url": "https://media.multando.com/p/9b2a6f0c.jpg",
+      "sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "captured_at": "2026-12-07T08:12:40-05:00",
+      "capture_device": { "kind": "phone", "app": "multando/3.4.0" },
+      "role": "primary",
+      "redaction": { "faces": true, "plates": true, "method": "on-device" },
+      "privacy": "restricted"
+    }
+  ],
+  "reporter": { "id": "u_7f3a9c", "type": "citizen", "verified": true, "verification_level": "phone", "wants_updates": true },
+  "source": { "client_id": "multando", "client_name": "Multando", "client_version": "3.4.0", "channel": "mobile_app" },
+  "status": "submitted",
+  "callback_url": "https://api.multando.com/rds/webhooks/status",
+  "tags": ["salvajes-en-la-via"]
+}

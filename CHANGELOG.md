@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3 — draft (2026-12-09)
+
+Taxonomy only; schemas are unchanged apart from `rds_version`. Proposed by Multando in [#2](https://github.com/jeronimotech/rds/issues/2).
+
+| Code | Replaces in Multando |
+|---|---|
+| `traffic.moving.impaired_driving` | `x-multando.drunk_driving` |
+| `traffic.moving.stop_sign` | `x-multando.stop_sign` |
+| `traffic.moving.illegal_lane_change` | `x-multando.illegal_lane_change` |
+| `traffic.moving.no_seatbelt` | `x-multando.no_seatbelt` |
+| `traffic.moving.no_lights` | `x-multando.no_lights_at_night` |
+| `traffic.moving.blocking_crosswalk` | `x-multando.blocking_crosswalk` |
+| `traffic.moving.horn_misuse` | `x-multando.horn_misuse` |
+| `traffic.vehicle.no_mandatory_insurance` | `x-multando.no_mandatory_insurance` |
+
+All provisional, each with `"since": "0.3"`. `drunk_driving` was renamed `impaired_driving` because the definition covers substances other than alcohol. Like 0.2, released without the two-week review because the change is additive; objections are welcome as issues.
+
+**Migrating from 0.2:** set `rds_version` (and `taxonomy_version`) to `"0.3"` and replace the `x-multando.*` codes above. Category codes are not enumerated in the schemas, so 0.2 objects that already carry these codes also validate; `taxonomy_version` says which list they come from.
+
 ## 0.2 — draft (2026-12-09)
 
 Proposed by Salvajes en la Vía / Secretaría Distrital de Movilidad de Bogotá from their implementation of Core and Feed (2026-12-07). Released by the maintainer without the usual two-week review because every change is additive and came from the only production implementation; objections are still welcome as issues and can be addressed in 0.3 (provisional codes may change before 1.0). Every change is additive or relaxes a constraint: a valid 0.1 object stays valid once `rds_version` is set to `"0.2"`.
