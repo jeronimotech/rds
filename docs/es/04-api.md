@@ -5,14 +5,14 @@ slug: api
 
 # API
 
-Contrato legible por máquina: [`openapi/0.1/rds.yaml`](/openapi/0.1/rds.yaml) (OpenAPI 3.1).
+Contrato legible por máquina: [`openapi/0.2/rds.yaml`](/openapi/0.2/rds.yaml) (OpenAPI 3.1).
 
 RDS define tres interfaces. Un receptor implementa las que correspondan a sus [niveles de conformidad](overview#niveles-de-conformidad).
 
 ## Reglas comunes
 
 - **Transporte:** solo HTTPS. Cuerpos JSON, `Content-Type: application/json`.
-- **Versionamiento:** el encabezado de solicitud `RDS-Version: 0.1` selecciona la versión. Los receptores DEBEN devolver la versión servida en el encabezado de respuesta `RDS-Version` y DEBEN rechazar las versiones no soportadas con `406`. PUEDEN servirse varias versiones a la vez.
+- **Versionamiento:** el encabezado de solicitud `RDS-Version: 0.2` selecciona la versión. Los receptores DEBEN devolver la versión servida en el encabezado de respuesta `RDS-Version` y DEBEN rechazar las versiones no soportadas con `406`. PUEDEN servirse varias versiones a la vez.
 - **URL base:** los receptores publican una URL base por jurisdicción, p. ej. `https://reports.example.gov/rds`.
 - **Autenticación:** las llamadas a la API de recepción se autentican con credenciales de cliente OAuth 2.0 (`Authorization: Bearer <token>`); cada cliente tiene un `client_id` registrado. La API de feed público PUEDE ser anónima.
 - **Errores:** detalles de problema según [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) (`application/problem+json`) con un arreglo `errors` de `{path, message}` para los fallos de validación.
@@ -30,7 +30,7 @@ RDS define tres interfaces. Un receptor implementa las que correspondan a sus [n
 | `GET` | `/reports?since=&status=&category=` | Reportes enviados por este cliente, para conciliación. |
 | `POST` | `/reports/{id}/evidence` | Agrega Evidencia después del envío (`multipart/form-data` con el archivo y el JSON de la Evidencia, o JSON con `url`). Los receptores DEBEN verificar `sha256`. |
 | `GET` | `/reports/{id}/events` | Los Eventos de estado del reporte, ordenados por `sequence`. |
-| `POST` | `/reports/{id}/events` | Eventos originados por el cliente. En 0.1 solo se permite `withdrawn`. |
+| `POST` | `/reports/{id}/events` | Eventos originados por el cliente. En 0.2 solo se permite `withdrawn`. |
 
 Los receptores DEBEN devolver `422` cuando un reporte es JSON válido pero está fuera de su competencia (`out_of_jurisdiction`, categoría no soportada), con el código de motivo en los detalles del problema.
 
@@ -41,7 +41,7 @@ Cuando un reporte tiene `callback_url`, el receptor DEBE hacer `POST` de cada nu
 ```
 POST {callback_url}
 Content-Type: application/json
-RDS-Version: 0.1
+RDS-Version: 0.2
 RDS-Event-Id: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
 RDS-Timestamp: 1765122072
 RDS-Signature: v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd
@@ -67,7 +67,7 @@ Las respuestas del feed público llevan `license` (URL de la licencia de los dat
 
 ```json
 {
-  "rds_version": "0.1",
+  "rds_version": "0.2",
   "data": [ ... ],
   "links": { "next": "https://reports.example.gov/rds/feed/reports?cursor=eyJ..." },
   "last_updated": "2026-12-07T15:00:00Z",

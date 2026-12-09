@@ -1,0 +1,5 @@
+open311_service_code,open311_service_name,rds_category_code,notes
+BIKE_LANE_PARKING,Vehículo en ciclorruta,traffic.parking.bike_lane,
+SIDEWALK_PARKING,Vehículo en andén,traffic.parking.sidewalk,
+POTHOLE,Hueco en la vía,infrastructure.road.pothole,
+STREETLIGHT,Luminaria apagada,infrastructure.lighting.outage,

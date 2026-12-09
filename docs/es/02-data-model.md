@@ -5,17 +5,17 @@ slug: data-model
 
 # Modelo de datos
 
-Todos los objetos son JSON (RFC 8259), en UTF-8. Las marcas de tiempo siguen RFC 3339 con desfase horario explícito. La geometría es GeoJSON (RFC 7946), WGS 84, `[longitude, latitude]`. Los identificadores son UUID (se RECOMIENDA v4 o v7). Todo objeto de nivel superior lleva `rds_version` (`"0.1"`).
+Todos los objetos son JSON (RFC 8259), en UTF-8. Las marcas de tiempo siguen RFC 3339 con desfase horario explícito. La geometría es GeoJSON (RFC 7946), WGS 84, `[longitude, latitude]`. Los identificadores son UUID (se RECOMIENDA v4 o v7). Todo objeto de nivel superior lleva `rds_version` (`"0.2"`).
 
 **No** se permiten propiedades desconocidas en los objetos núcleo; los datos propios de cada implementación van en `extensions`, bajo un espacio de nombres que se controle (p. ej. `"extensions": { "multando": { "points": 20 } }`).
 
-Esquemas: [`report.json`](/schemas/0.1/report.json) · [`status-event.json`](/schemas/0.1/status-event.json) · [`public-report.json`](/schemas/0.1/public-report.json) · [`common.json`](/schemas/0.1/common.json)
+Esquemas: [`report.json`](/schemas/0.2/report.json) · [`status-event.json`](/schemas/0.2/status-event.json) · [`public-report.json`](/schemas/0.2/public-report.json) · [`common.json`](/schemas/0.2/common.json)
 
 ## Reporte
 
 | Campo | Tipo | Oblig. | Privacidad | Descripción |
 |---|---|---|---|---|
-| `rds_version` | string | ✓ | public | `"0.1"` |
+| `rds_version` | string | ✓ | public | `"0.2"` |
 | `id` | UUID | ✓ | public | Generado por el **cliente**, único a nivel global, nunca reutilizado. Permite al cliente reintentar de forma segura (idempotencia). |
 | `external_ids` | ExternalId[] | | public | Identificadores del mismo reporte en otros sistemas (`{system, id, url}`). |
 | `jurisdiction_id` | string | ✓ | public | ISO 3166-1 alfa-2 + slugs locales: `co.bogota`, `co.cundinamarca.funza`. |
@@ -64,7 +64,7 @@ Esquemas: [`report.json`](/schemas/0.1/report.json) · [`status-event.json`](/sc
 | `service_type` | `private` `public` `official` `diplomatic` `special` `unknown` |
 | `make`, `model`, `color` | Texto libre. |
 
-Los sujetos de tipo `person` NO DEBERÍAN llevar datos identificatorios en 0.1; se describe el comportamiento, no la identidad.
+Los sujetos de tipo `person` NO DEBERÍAN llevar datos identificatorios en esta versión; se describe el comportamiento, no la identidad.
 
 ### Evidencia
 
@@ -72,7 +72,8 @@ Los sujetos de tipo `person` NO DEBERÍAN llevar datos identificatorios en 0.1; 
 |---|---|---|
 | `id` | ✓ | UUID. |
 | `media_type` | ✓ | Tipo de medio IANA, p. ej. `image/jpeg`, `video/mp4`. |
-| `sha256` | ✓ | SHA-256 en hexadecimal de los **bytes originales**, calculado al capturar. Permite a los receptores detectar manipulaciones y eliminar duplicados. |
+| `sha256` | ✓¹ | SHA-256 en hexadecimal de los **bytes originales**, calculado al capturar. Permite a los receptores detectar manipulaciones y eliminar duplicados. |
+| `integrity` | | `sha256` (predeterminado) o `unverified`. ¹`sha256` es obligatorio salvo que `integrity` sea `unverified`, caso en el que DEBE omitirse. Se usa `unverified` para evidencia antigua o de terceros a la que nunca se le calculó el hash al capturarla, para poder contarla sin hacerla pasar por evidencia a prueba de manipulación. Los consumidores NO DEBEN tratar la evidencia `unverified` como prueba de integridad. *(0.2)* |
 | `url` | | Dónde obtiene el receptor el original. PUEDE ser una URL firmada de corta duración. |
 | `public_url` | | Derivado anonimizado que es seguro publicar. |
 | `size_bytes`, `duration_s` | | |
@@ -101,7 +102,7 @@ El estado está **basado en eventos**: los receptores agregan Eventos de estado 
 | `note` | | Mensaje para el reportante; público salvo que `note_privacy` indique otra cosa. |
 | `occurred_at` | ✓ | |
 | `actor` | ✓ | `{type, id, name}`; `type`: `reporter` `client` `receiver` `agency` `contractor` `system` |
-| `assigned_to`, `evidence`, `duplicate_of` | | `duplicate_of` es obligatorio cuando `status = duplicate`. |
+| `assigned_to`, `evidence`, `duplicate_of` | | `duplicate_of` DEBERÍA estar presente cuando `status = duplicate`; un receptor que sabe que un reporte es duplicado pero no conservó el original PUEDE omitirlo. *(0.2: ya no es obligatorio)* |
 
 ### Ciclo de vida
 
@@ -130,13 +131,26 @@ Las transiciones son RECOMENDADAS, no obligatorias: los flujos de trabajo reales
 
 ### Resultados
 
-`fixed` · `citation_issued` · `warning_issued` · `vehicle_towed` · `operation_scheduled` · `information_provided` · `no_action_needed` · `not_verifiable` · `other`
+`fixed` · `citation_issued` · `warning_issued` · `vehicle_towed` · `operation_scheduled` · `information_provided` · `no_action_needed` · `not_verifiable` · `statute_expired` · `duplicate_proceeding` · `other`
+
+| Nuevo en 0.2 | Significado |
+|---|---|
+| `statute_expired` | El proceso terminó sin sanción porque venció el término legal (caducidad). Describe el desempeño de la autoridad, no la calidad del reporte. |
+| `duplicate_proceeding` | El reporte se aceptó, pero ya existía una actuación por la misma conducta por otra vía. A diferencia del estado `duplicate`, ocurre después de la aceptación. |
 
 Para los reportes de tránsito, `citation_issued` con una `reference` restringida (p. ej. un número de *comparendo*) cierra el ciclo que motivó RDS: el reportante sabe que su reporte tuvo efecto, y el feed público puede contabilizar las sanciones sin exponer a nadie.
 
 ### Códigos de motivo
 
-`insufficient_evidence` · `out_of_jurisdiction` · `not_a_violation` · `not_reproducible` · `already_known` · `outside_time_window` · `invalid_location` · `abusive_content` · `privacy_violation` · `reporter_request` · `referred_to_other_agency` · `other`
+`insufficient_evidence` · `out_of_jurisdiction` · `not_a_violation` · `not_reproducible` · `already_known` · `outside_time_window` · `invalid_location` · `abusive_content` · `privacy_violation` · `reporter_request` · `referred_to_other_agency` · `outside_program_scope` · `plate_unreadable` · `false_report` · `other`
+
+| Nuevo en 0.2 | Significado |
+|---|---|
+| `outside_program_scope` | La situación es real y de la jurisdicción, e incluso puede ser una infracción, pero está fuera de lo que este programa receptor tramita (por ejemplo, una conducta que no está en su catálogo sancionable). No es `not_a_violation` ni `out_of_jurisdiction`. |
+| `plate_unreadable` | La evidencia muestra la situación pero la placa no se puede leer. Se separa de `insufficient_evidence` porque es el único motivo sobre el que el reportante puede actuar la próxima vez. |
+| `false_report` | El receptor determinó que el reporte se hizo de mala fe. `abusive_content` describe el contenido; `false_report`, la intención. Como puede acarrear consecuencias para el reportante, el `detail` y cualquier nota DEBERÍAN ser `restricted`, y quien publique NO DEBE vincularlo con un reportante en datos abiertos. |
+
+Cuando un reporte es duplicado pero no se conservó el original, se usa `status: duplicate` sin `duplicate_of`; `rejected` con `already_known` sigue siendo correcto cuando el receptor no determinó que fuera un duplicado.
 
 ## Reporte público
 

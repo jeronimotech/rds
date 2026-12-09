@@ -5,14 +5,14 @@ slug: api
 
 # API
 
-Machine-readable contract: [`openapi/0.1/rds.yaml`](/openapi/0.1/rds.yaml) (OpenAPI 3.1).
+Machine-readable contract: [`openapi/0.2/rds.yaml`](/openapi/0.2/rds.yaml) (OpenAPI 3.1).
 
 RDS defines three interfaces. A receiver implements the ones matching its [conformance levels](overview#conformance-levels).
 
 ## Common rules
 
 - **Transport:** HTTPS only. JSON bodies, `Content-Type: application/json`.
-- **Versioning:** the request header `RDS-Version: 0.1` selects the version. Receivers MUST echo the served version in the `RDS-Version` response header and MUST reject unsupported versions with `406`. Multiple versions MAY be served at once.
+- **Versioning:** the request header `RDS-Version: 0.2` selects the version. Receivers MUST echo the served version in the `RDS-Version` response header and MUST reject unsupported versions with `406`. Multiple versions MAY be served at once.
 - **Base URL:** receivers publish a base URL per jurisdiction, e.g. `https://reports.example.gov/rds`.
 - **Authentication:** Intake API calls are authenticated with OAuth 2.0 client credentials (`Authorization: Bearer <token>`); every client has a registered `client_id`. The Public Feed API MAY be anonymous.
 - **Errors:** [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details (`application/problem+json`) with an `errors` array of `{path, message}` for validation failures.
@@ -30,7 +30,7 @@ RDS defines three interfaces. A receiver implements the ones matching its [confo
 | `GET` | `/reports?since=&status=&category=` | Reports submitted by this client, for reconciliation. |
 | `POST` | `/reports/{id}/evidence` | Add Evidence after submission (`multipart/form-data` with the file and the Evidence JSON, or JSON with `url`). Receivers MUST verify `sha256`. |
 | `GET` | `/reports/{id}/events` | The report's Status Events, ordered by `sequence`. |
-| `POST` | `/reports/{id}/events` | Client-originated events. In 0.1 only `withdrawn` is allowed. |
+| `POST` | `/reports/{id}/events` | Client-originated events. In 0.2 only `withdrawn` is allowed. |
 
 Receivers MUST return `422` when a report is valid JSON but outside their competence (`out_of_jurisdiction`, unsupported category), with the reason code in the problem details.
 
@@ -41,7 +41,7 @@ When a report has a `callback_url`, the receiver MUST `POST` every new Status Ev
 ```
 POST {callback_url}
 Content-Type: application/json
-RDS-Version: 0.1
+RDS-Version: 0.2
 RDS-Event-Id: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
 RDS-Timestamp: 1765122072
 RDS-Signature: v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd
@@ -67,7 +67,7 @@ Public Feed responses carry `license` (URL of the data licence) and `last_update
 
 ```json
 {
-  "rds_version": "0.1",
+  "rds_version": "0.2",
   "data": [ ... ],
   "links": { "next": "https://reports.example.gov/rds/feed/reports?cursor=eyJ..." },
   "last_updated": "2026-12-07T15:00:00Z",

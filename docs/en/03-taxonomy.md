@@ -5,7 +5,7 @@ slug: taxonomy
 
 # Category taxonomy
 
-Machine-readable file: [`taxonomy/0.1/categories.json`](/taxonomy/0.1/categories.json)
+Machine-readable file: [`taxonomy/0.2/categories.json`](/taxonomy/0.2/categories.json)
 
 ## Codes
 
@@ -21,13 +21,13 @@ traffic.parking.bike_lane
 - Each entry is `stable` (normative in this version) or `provisional` (may change before 1.0).
 - Names are provided in English and Spanish; more languages are welcome.
 
-## Domains in 0.1
+## Domains in 0.2
 
 | Domain | Status | Scope |
 |---|---|---|
 | `traffic` | stable | Parking, moving violations, vehicle condition |
 | `infrastructure` | stable | Roads, sidewalks, bike lanes, signals, signage, lighting, drainage |
-| `transit` | provisional | Public transport service quality |
+| `transit` | provisional | Public transport service quality and operational safety |
 | `public_space` | provisional | Obstruction, dumping, vandalism |
 | `environment` | provisional | Noise, trees, water |
 | `safety` | provisional | Road hazards, minor crashes |
@@ -51,6 +51,28 @@ Cities have their own service catalogues and their own laws. RDS keeps both, wit
 - `legal_references` link the report to the rule it concerns. A receiver SHOULD publish, for its jurisdiction, a table from RDS codes to legal codes so that clients can fill this in.
 
 The legal reference above is illustrative; each jurisdiction maintains its own table.
+
+## When the legal catalogue is coarser than the taxonomy
+
+A jurisdiction's infraction code may cover what RDS splits into several categories. In Colombia, for example, code C.2 (parking in a prohibited place) covers both `traffic.parking.prohibited_zone` and `traffic.parking.double`, and D.5 covers both `traffic.moving.on_sidewalk` and `traffic.moving.on_bike_lane`.
+
+- A receiver whose own classification only knows the legal code SHOULD emit the most general RDS code that is still true (for example `traffic.parking`) and keep the precise legal code in `legal_references`.
+- A client that knows the specific situation (the reporter chose "parked on the bike lane") SHOULD send the specific RDS code; the receiver adds the coarser legal code. Precision is never discarded, only not invented.
+
+## Writing legal codes
+
+Legal codes are copied as the jurisdiction publishes them, but the same code may be written in more than one way. In Colombia, the infractions manual writes letter, dot and number without padding (`C.2`, `D.4`, `D.16`), while citation (*comparendo*) forms and case-management systems write letter and two zero-padded digits (`C02`, `D04`, `D16`). Both denote the same conduct.
+
+- Within a `legal_references` entry, `code` SHOULD use the form of the official instrument named in `source`; `description` SHOULD carry the official wording.
+- Consumers that join RDS data with local systems SHOULD normalise both forms before comparing.
+
+## Added in 0.2
+
+| Code | Status | Name | Proposed by |
+|---|---|---|---|
+| `traffic.moving.restricted_zone_or_hours` | provisional | Driving in a restricted area or at prohibited hours (licence-plate restrictions, freight windows) | Bogotá (SDM) — Colombia C.14 |
+| `traffic.moving.illegal_overtaking` | provisional | Illegal overtaking (shoulder, tunnel, bridge, curve, level crossing, uncontrolled junction) | Bogotá (SDM) — Colombia D.6 |
+| `transit.unsafe_refueling` | provisional | Refuelling a public transport vehicle with passengers on board | Bogotá (SDM) — Colombia E.1 |
 
 ## Extending the taxonomy
 

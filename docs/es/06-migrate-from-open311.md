@@ -16,8 +16,8 @@ Open311 GeoReport v2 está documentado en [wiki.open311.org/GeoReport_v2](https:
 | Validar los payloads actuales de Open311 | `POST https://api.dataschema.co/v1/validate/open311/georeport-v2` |
 | Convertir una solicitud de servicio Open311 → Reporte RDS | `POST https://api.dataschema.co/v1/convert/open311-to-rds` |
 | Convertir un Reporte RDS → solicitud de servicio Open311 | `POST https://api.dataschema.co/v1/convert/rds-to-open311` |
-| Plantilla de correspondencia de códigos de servicio | [`open311.service-code-map.csv`](/examples/0.1/open311.service-code-map.csv) |
-| Payloads de ejemplo | [`examples/0.1/`](/examples/0.1/report.traffic.json) |
+| Plantilla de correspondencia de códigos de servicio | [`open311.service-code-map.csv`](/examples/0.2/open311.service-code-map.csv) |
+| Payloads de ejemplo | [`examples/0.2/`](/examples/0.2/report.traffic.json) |
 
 Documentación interactiva: [api.dataschema.co/docs](https://api.dataschema.co/docs).
 
@@ -64,7 +64,7 @@ Cada `service` de Open311 (`service_code`, `service_name`, `description`, `group
 ## Plan paso a paso
 
 1. **Inventario.** Exportar la lista de servicios de Open311 y pasar los payloads actuales por el validador. Corregir lo que falle: la mayoría de los clientes dependen de campos que en Open311 son opcionales.
-2. **Mapear los códigos de servicio.** Diligenciar [`open311.service-code-map.csv`](/examples/0.1/open311.service-code-map.csv). Usar el código RDS más específico; usar `x-<city>.<code>` para lo que sea realmente local, y proponerlo al estándar si otras ciudades lo necesitan.
+2. **Mapear los códigos de servicio.** Diligenciar [`open311.service-code-map.csv`](/examples/0.2/open311.service-code-map.csv). Usar el código RDS más específico; usar `x-<city>.<code>` para lo que sea realmente local, y proponerlo al estándar si otras ciudades lo necesitan.
 3. **Agregar referencias normativas.** Para las categorías de tránsito, agregar los códigos de infracción locales. Esto es lo que permite que los reportes se conviertan en sanciones.
 4. **Operar en paralelo (modo puente).** Mantener el endpoint de Open311. Agregar a su lado la API de recepción de RDS, respaldada por el mismo CRM, usando los conversores. Los clientes nuevos (Multando, Salvajes en la Vía, la app propia) usan RDS; los antiguos siguen funcionando.
 5. **Emitir Eventos de estado.** Empezar a registrar cada cambio de estado del CRM como un Evento de estado RDS y entregar webhooks. Solo esto resuelve la mayor queja sobre Open311: "Nunca sé qué pasó con mi reporte".
