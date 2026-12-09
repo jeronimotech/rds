@@ -5,17 +5,17 @@ slug: data-model
 
 # Modelo de datos
 
-Todos los objetos son JSON (RFC 8259), en UTF-8. Las marcas de tiempo siguen RFC 3339 con desfase horario explícito. La geometría es GeoJSON (RFC 7946), WGS 84, `[longitude, latitude]`. Los identificadores son UUID (se RECOMIENDA v4 o v7). Todo objeto de nivel superior lleva `rds_version` (`"0.2"`).
+Todos los objetos son JSON (RFC 8259), en UTF-8. Las marcas de tiempo siguen RFC 3339 con desfase horario explícito. La geometría es GeoJSON (RFC 7946), WGS 84, `[longitude, latitude]`. Los identificadores son UUID (se RECOMIENDA v4 o v7). Todo objeto de nivel superior lleva `rds_version` (`"0.3"`).
 
 **No** se permiten propiedades desconocidas en los objetos núcleo; los datos propios de cada implementación van en `extensions`, bajo un espacio de nombres que se controle (p. ej. `"extensions": { "multando": { "points": 20 } }`).
 
-Esquemas: [`report.json`](/schemas/0.2/report.json) · [`status-event.json`](/schemas/0.2/status-event.json) · [`public-report.json`](/schemas/0.2/public-report.json) · [`common.json`](/schemas/0.2/common.json)
+Esquemas: [`report.json`](/schemas/0.3/report.json) · [`status-event.json`](/schemas/0.3/status-event.json) · [`public-report.json`](/schemas/0.3/public-report.json) · [`common.json`](/schemas/0.3/common.json)
 
 ## Reporte
 
 | Campo | Tipo | Oblig. | Privacidad | Descripción |
 |---|---|---|---|---|
-| `rds_version` | string | ✓ | public | `"0.2"` |
+| `rds_version` | string | ✓ | public | `"0.3"` |
 | `id` | UUID | ✓ | public | Generado por el **cliente**, único a nivel global, nunca reutilizado. Permite al cliente reintentar de forma segura (idempotencia). |
 | `external_ids` | ExternalId[] | | public | Identificadores del mismo reporte en otros sistemas (`{system, id, url}`). |
 | `jurisdiction_id` | string | ✓ | public | ISO 3166-1 alfa-2 + slugs locales: `co.bogota`, `co.cundinamarca.funza`. |

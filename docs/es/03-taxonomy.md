@@ -5,7 +5,7 @@ slug: taxonomy
 
 # Taxonomía de categorías
 
-Archivo legible por máquina: [`taxonomy/0.2/categories.json`](/taxonomy/0.2/categories.json)
+Archivo legible por máquina: [`taxonomy/0.3/categories.json`](/taxonomy/0.3/categories.json)
 
 ## Códigos
 
@@ -21,7 +21,7 @@ traffic.parking.bike_lane
 - Cada entrada es `stable` (normativa en esta versión) o `provisional` (puede cambiar antes de 1.0).
 - Los nombres se ofrecen en inglés y español; se agradecen más idiomas.
 
-## Dominios en 0.2
+## Dominios en 0.3
 
 | Dominio | Estado | Alcance |
 |---|---|---|
@@ -65,6 +65,21 @@ Los códigos legales se copian como los publica la jurisdicción, pero un mismo 
 
 - En una entrada de `legal_references`, `code` DEBERÍA usar la forma del instrumento oficial citado en `source`; `description` DEBERÍA llevar la redacción oficial.
 - Los consumidores que crucen datos RDS con sistemas locales DEBERÍAN normalizar ambas formas antes de comparar.
+
+## Nuevos en 0.3
+
+Propuestos por Multando ([#2](https://github.com/jeronimotech/rds/issues/2)) para `co.bogota` y otras ciudades colombianas. Todos provisionales.
+
+| Código | Nombre | Nota |
+|---|---|---|
+| `traffic.moving.impaired_driving` | Conducir bajo el efecto del alcohol o de otras sustancias | Quien reporta solo puede describir señales; decide el receptor. Los receptores DEBERÍAN tratarlo como una alerta para actuar, no como prueba contra una persona. |
+| `traffic.moving.stop_sign` | No detenerse ante la señal de PARE | Los semáforos siguen en `red_light`. |
+| `traffic.moving.illegal_lane_change` | Cambio de carril indebido o sin señalizar | Se sanciona la maniobra, como `illegal_overtaking`; no es `dangerous_maneuver`. |
+| `traffic.moving.no_seatbelt` | No usar el cinturón de seguridad | Equivalente de `no_helmet` para carros. |
+| `traffic.moving.no_lights` | Circular de noche o con baja visibilidad sin las luces exigidas | |
+| `traffic.moving.blocking_crosswalk` | Vehículo detenido sobre el paso peatonal | Parqueado sobre ella es `traffic.parking.crosswalk`; detenido en la intersección es `blocking_intersection`. |
+| `traffic.moving.horn_misuse` | Uso indebido del pito | Lo atiende la autoridad de tránsito; el ruido en general sigue en `environment.noise`. |
+| `traffic.vehicle.no_mandatory_insurance` | Sin seguro obligatorio (p. ej. SOAT) | Normalmente lo confirma el receptor contra un registro, no la foto. |
 
 ## Nuevos en 0.2
 

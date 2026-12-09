@@ -5,7 +5,7 @@ slug: taxonomy
 
 # Category taxonomy
 
-Machine-readable file: [`taxonomy/0.2/categories.json`](/taxonomy/0.2/categories.json)
+Machine-readable file: [`taxonomy/0.3/categories.json`](/taxonomy/0.3/categories.json)
 
 ## Codes
 
@@ -21,7 +21,7 @@ traffic.parking.bike_lane
 - Each entry is `stable` (normative in this version) or `provisional` (may change before 1.0).
 - Names are provided in English and Spanish; more languages are welcome.
 
-## Domains in 0.2
+## Domains in 0.3
 
 | Domain | Status | Scope |
 |---|---|---|
@@ -65,6 +65,21 @@ Legal codes are copied as the jurisdiction publishes them, but the same code may
 
 - Within a `legal_references` entry, `code` SHOULD use the form of the official instrument named in `source`; `description` SHOULD carry the official wording.
 - Consumers that join RDS data with local systems SHOULD normalise both forms before comparing.
+
+## Added in 0.3
+
+Proposed by Multando ([#2](https://github.com/jeronimotech/rds/issues/2)) for `co.bogota` and other Colombian cities. All provisional.
+
+| Code | Name | Note |
+|---|---|---|
+| `traffic.moving.impaired_driving` | Driving under the influence of alcohol or other substances | A reporter can only describe signs; the receiver decides. Receivers SHOULD treat it as an alert to act on, not as evidence against a person. |
+| `traffic.moving.stop_sign` | Failing to stop at a stop sign | Traffic lights stay under `red_light`. |
+| `traffic.moving.illegal_lane_change` | Illegal or unsignalled lane change | Sanctioned for the manoeuvre, like `illegal_overtaking`; not `dangerous_maneuver`. |
+| `traffic.moving.no_seatbelt` | Not wearing a seat belt | Counterpart of `no_helmet`. |
+| `traffic.moving.no_lights` | Driving at night or in low visibility without the required lights | |
+| `traffic.moving.blocking_crosswalk` | Vehicle stopped on a pedestrian crossing | Parked on it is `traffic.parking.crosswalk`; stopped in the box is `blocking_intersection`. |
+| `traffic.moving.horn_misuse` | Horn misuse | Handled by traffic authorities; general noise stays under `environment.noise`. |
+| `traffic.vehicle.no_mandatory_insurance` | No mandatory liability insurance (e.g. SOAT) | Usually confirmed by the receiver against a registry, not from the photo. |
 
 ## Added in 0.2
 
