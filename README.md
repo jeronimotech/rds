@@ -8,7 +8,7 @@ The first domain covered in depth is traffic; the model is designed for any city
 
 - **Maintained by:** Jerónimo
 - **Implementing:** Salvajes en la Vía (receiver for Bogotá, Secretaría Distrital de Movilidad) · [Multando](https://multando.com) (open-source client). Conformance is self-declared until verified; see [Governance](docs/en/07-governance.md).
-- **Sponsors:** Jerónimo — [become a sponsor](https://rds.dataschema.co/en/sponsor)
+- **Sponsors:** Jerónimo (founding) · Multando (engineering) · sabidurAI, Rumbo Digital (implementation) · Trufi Association (communications) — [become a sponsor](https://rds.dataschema.co/en/sponsor)
 
 ## Contents
 
@@ -19,6 +19,7 @@ The first domain covered in depth is traffic; the model is designed for any city
 | [`openapi/0.3/rds.yaml`](openapi/0.3/rds.yaml) | OpenAPI 3.1: Intake API, webhooks, Public Feed API |
 | [`taxonomy/0.3/categories.json`](taxonomy/0.3/categories.json) | Shared category taxonomy (EN/ES names) |
 | [`examples/0.3/`](examples/0.3/) | Example payloads and the Open311 service-code mapping template |
+| [`tools/conformance/`](tools/conformance/) | Conformance suite (Core, Intake, Webhooks, Feed) and a mock receiver |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version and how to migrate. `0.1/` folders stay published. |
 
 ## Specification

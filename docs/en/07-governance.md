@@ -16,13 +16,17 @@ RDS is stewarded by **Jerónimo** and published at [rds.dataschema.co](https://r
 | Salvajes en la Vía — Secretaría Distrital de Movilidad de Bogotá | Receiver for `co.bogota`, operated by the SDM; today also its own client (citizens report and the authority reviews in the same system) | Core, Feed: self-declared, verification pending. Intake, Webhooks, CDS profile: pending | Implementing · founding adopter |
 | [Multando](https://multando.com) | Open-source citizen-reporting project from which Salvajes en la Vía was built; a client of any RDS receiver | Client side of Intake: pending until Bogotá opens Intake | Implementing · founding adopter |
 
-Conformance is **self-declared** until Jerónimo has run the verification suite against the adopter's public endpoints; it then reads **verified**, with the date and the RDS version.
+Conformance is **self-declared** until Jerónimo has run the [conformance suite](https://github.com/jeronimotech/rds/tree/main/tools/conformance) against the adopter's public endpoints; it then reads **verified**, with the date and the RDS version.
 
 ## Sponsors
 
-| Sponsor | |
-|---|---|
-| Jerónimo | Founding sponsor and maintainer |
+| Sponsor | Type | Since |
+|---|---|---|
+| [Jerónimo](https://github.com/jeronimotech) | Founding sponsor and maintainer | 2026-12 |
+| [Multando](https://multando.com) | Engineering | 2026-12 |
+| [sabidurAI](https://sabidurai.co/) | Implementation | 2026-12 |
+| [Rumbo Digital](https://rumbo.digital/) | Implementation | 2026-12 |
+| [Trufi Association](https://www.trufi-association.org/) | Communications and outreach | 2026-12 |
 
 Organisations that want to support RDS can apply at [rds.dataschema.co/sponsor](https://rds.dataschema.co/sponsor). Jerónimo reviews every application; sponsorship does not buy decisions in the change process.
 
