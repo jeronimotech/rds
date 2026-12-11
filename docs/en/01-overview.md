@@ -5,7 +5,7 @@ slug: overview
 
 # Report Data Specification (RDS)
 
-**Version 0.3 — Draft.** Stewarded by **Jerónimo** at [dataschema.co](https://dataschema.co).
+**Version 0.3 — Released.** Stewarded by **Jerónimo** at [dataschema.co](https://dataschema.co).
 
 RDS is an open data standard for **reports that people make about their city**: a car parked on a bike lane, a broken traffic light, a pothole, a bus that did not stop. It defines how a report is described, how it moves between the apps where people report and the authorities that act, how its status changes over time, and how it can be published as open data without exposing anyone.
 

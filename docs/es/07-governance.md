@@ -32,7 +32,7 @@ Las ciudades, entidades y aplicaciones que implementen RDS se incluyen aquí si 
 
 RDS sigue [Versionamiento Semántico](https://semver.org) en `MAJOR.MINOR`; los objetos llevan `rds_version` como `MAJOR.MINOR`.
 
-- **0.x — borrador.** Puede haber cambios incompatibles entre versiones menores; cada uno se anuncia con una nota de migración.
+- **0.x — versiones previas a la 1.0.** Desde la 0.3, cada versión 0.x es una versión publicada: soportada y apta para producción. Antes de la 1.0 todavía puede haber cambios incompatibles entre versiones menores; cada uno se anuncia con una nota de migración, y la versión anterior sigue soportada mientras los adoptantes migran. La 0.1 y la 0.2 fueron borradores.
 - **1.0** se publicará cuando al menos dos receptores y dos clientes hayan implementado los niveles Core e Intake en producción.
 - Después de 1.0, las versiones **menores** solo agregan campos, categorías y endpoints opcionales; las versiones **mayores** pueden romper la compatibilidad, y la versión mayor anterior se soporta durante al menos 24 meses.
 - La taxonomía se versiona junto con la especificación. Los códigos nunca se reutilizan.
