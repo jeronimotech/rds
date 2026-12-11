@@ -36,7 +36,7 @@ Cities, agencies and apps that implement RDS are listed here at their request.
 
 RDS follows [Semantic Versioning](https://semver.org) on `MAJOR.MINOR`; objects carry `rds_version` as `MAJOR.MINOR`.
 
-- **0.x — draft.** Breaking changes are possible between minor versions; each is announced with a migration note.
+- **0.x — pre-1.0 releases.** From 0.3, each 0.x version is a release: published, supported and fit for production. Breaking changes are still possible between minor versions before 1.0; each is announced with a migration note, and the previous version stays supported while adopters migrate. 0.1 and 0.2 were drafts.
 - **1.0** will be released once at least two receivers and two clients have implemented the Core and Intake levels in production.
 - After 1.0, **minor** versions only add optional fields, categories and endpoints; **major** versions may break compatibility, and the previous major is supported for at least 24 months.
 - The taxonomy is versioned with the spec. Codes are never reused.

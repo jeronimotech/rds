@@ -5,7 +5,7 @@ slug: overview
 
 # Especificación de Datos de Reportes (RDS)
 
-**Versión 0.3 — Borrador.** Mantenida por **Jerónimo** en [dataschema.co](https://dataschema.co).
+**Versión 0.3 — Publicada.** Mantenida por **Jerónimo** en [dataschema.co](https://dataschema.co).
 
 RDS es un estándar de datos abierto para los **reportes que las personas hacen sobre su ciudad**: un carro parqueado sobre una ciclorruta, un semáforo dañado, un hueco, un bus que no paró. Define cómo se describe un reporte, cómo circula entre las aplicaciones donde las personas reportan y las autoridades que actúan, cómo cambia su estado con el tiempo y cómo puede publicarse como dato abierto sin exponer a nadie.
 

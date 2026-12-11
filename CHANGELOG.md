@@ -1,6 +1,9 @@
 # Changelog
 
-## 0.3 — draft (2026-12-09)
+## 0.3 — released (2026-12-11)
+
+**First release.** 0.3 is no longer a draft: it is published, supported and fit for production (see [Versioning](docs/en/07-governance.md#versioning)). Content is unchanged since 2026-12-09.
+
 
 Taxonomy only; schemas are unchanged apart from `rds_version`. Proposed by Multando in [#2](https://github.com/jeronimotech/rds/issues/2).
 
