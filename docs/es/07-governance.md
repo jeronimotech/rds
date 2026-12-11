@@ -16,13 +16,17 @@ RDS es mantenida por **Jerónimo** y se publica en [rds.dataschema.co](https://r
 | Salvajes en la Vía — Secretaría Distrital de Movilidad de Bogotá | Receptor de `co.bogota`, operado por la SDM; hoy también su propio cliente (el ciudadano reporta y la autoridad revisa en el mismo sistema) | Core, Feed: autodeclarados, verificación pendiente. Intake, Webhooks, perfil CDS: pendientes | En implementación · adoptante fundador |
 | [Multando](https://multando.com) | Proyecto de código abierto de reporte ciudadano del que salió Salvajes en la Vía; cliente de cualquier receptor RDS | Lado cliente de Intake: pendiente hasta que Bogotá abra Intake | En implementación · adoptante fundador |
 
-La conformidad es **autodeclarada** hasta que Jerónimo corre la batería de verificación contra los endpoints públicos del adoptante; desde entonces figura como **verificada**, con la fecha y la versión de RDS.
+La conformidad es **autodeclarada** hasta que Jerónimo corre la [batería de conformidad](https://github.com/jeronimotech/rds/tree/main/tools/conformance) contra los endpoints públicos del adoptante; desde entonces figura como **verificada**, con la fecha y la versión de RDS.
 
 ## Patrocinadores
 
-| Patrocinador | |
-|---|---|
-| Jerónimo | Patrocinador fundador y mantenedor |
+| Patrocinador | Tipo | Desde |
+|---|---|---|
+| [Jerónimo](https://github.com/jeronimotech) | Patrocinador fundador y mantenedor | 2026-12 |
+| [Multando](https://multando.com) | Ingeniería | 2026-12 |
+| [sabidurAI](https://sabidurai.co/) | Implementación | 2026-12 |
+| [Rumbo Digital](https://rumbo.digital/) | Implementación | 2026-12 |
+| [Trufi Association](https://www.trufi-association.org/) | Comunicación y difusión | 2026-12 |
 
 Las organizaciones que quieran apoyar RDS pueden postularse en [rds.dataschema.co/sponsor](https://rds.dataschema.co/sponsor). Jerónimo revisa cada postulación; el patrocinio no compra decisiones en el proceso de cambios.
 
